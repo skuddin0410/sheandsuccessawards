@@ -26,6 +26,8 @@ echo "==> 3/4 Upload release $RELEASE to s3://$BUCKET"
 # Long-cache static assets (filenames are stable; bump names when replacing an image/PDF).
 aws s3 sync dist/assets "s3://$BUCKET/assets" --delete --cache-control "public,max-age=2592000"
 aws s3 sync dist/vendor "s3://$BUCKET/vendor" --delete --cache-control "public,max-age=31536000,immutable"
+aws s3 sync dist/css "s3://$BUCKET/css" --delete --cache-control "public,max-age=300" --content-type "text/css; charset=utf-8"
+aws s3 sync dist/js "s3://$BUCKET/js" --delete --cache-control "public,max-age=300" --content-type "application/javascript"
 # Short-cache code and pages so releases and rollbacks take effect quickly.
 for f in support.js site-config.js SiteHeader.dc.html SiteFooter.dc.html sitemap.xml robots.txt; do
   ct=$(case "$f" in *.js) echo "application/javascript";; *.html) echo "text/html; charset=utf-8";; *.xml) echo "application/xml";; *) echo "text/plain";; esac)
