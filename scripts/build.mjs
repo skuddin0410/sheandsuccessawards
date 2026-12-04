@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Build the deployable site into ./dist (Node 20+, no dependencies).
-//  - Pages are published at their original clean URLs: about.dc.html -> /about, index.dc.html -> /index.html
+//  - Pages are published at their original clean URLs: categories.dc.html -> /categories, index.dc.html -> /index.html
+//  - Static pages (plain *.html, e.g. about.html) are published the same way: about.html -> /about
 //  - Relative links/asset paths are rewritten to root-absolute so they work from any URL
 //  - React runtime is vendored from unpkg into /vendor so production has no third-party script host
 //  - sitemap.xml and robots.txt are generated
@@ -17,17 +18,20 @@ const COMPONENTS = new Set(['SiteHeader', 'SiteFooter']);
 await rm(dist, { recursive: true, force: true });
 await mkdir(join(dist, 'pages'), { recursive: true });
 
+const STATIC_PAGES = (await readdir(root)).filter(f => f.endsWith('.html') && !f.endsWith('.dc.html')).map(f => f.slice(0, -'.html'.length));
+const staticLink = new RegExp(`(["'(])(${STATIC_PAGES.join('|') || '(?!)'})\\.html`, 'g');
 const rewrite = (src) => src
   .replace(/(["'(])index\.dc\.html/g, '$1/')
   .replace(/(["'(])([a-z0-9-]+)\.dc\.html/g, (m, q, name) => `${q}/${name}`)
-  .replace(/(["'(])assets\//g, '$1/assets/')
+  .replace(staticLink, (m, q, name) => `${q}/${name}`)
+  .replace(/(["'(])(assets|css|js)\//g, '$1/$2/')
   .replace(/(["'])(\.\/)?site-config\.js/g, '$1/site-config.js')
   .replace(/(["'])\.\/support\.js/g, '$1/support.js');
 
 const pages = [];
 for (const f of await readdir(root)) {
-  if (!f.endsWith('.dc.html')) continue;
-  const name = f.slice(0, -'.dc.html'.length);
+  if (!f.endsWith('.html')) continue;
+  const name = f.slice(0, f.endsWith('.dc.html') ? -'.dc.html'.length : -'.html'.length);
   const html = rewrite(await readFile(join(root, f), 'utf8'));
   if (COMPONENTS.has(name)) { await writeFile(join(dist, f), html); continue; }
   // Extension-less object keys; deploy.sh uploads them with Content-Type text/html.
@@ -37,6 +41,7 @@ for (const f of await readdir(root)) {
 }
 
 await cp(join(root, 'assets'), join(dist, 'assets'), { recursive: true });
+for (const dir of ['css', 'js']) await cp(join(root, dir), join(dist, dir), { recursive: true });
 await cp(join(root, 'site-config.js'), join(dist, 'site-config.js'));
 
 // Vendor React so the live site does not depend on unpkg.com at runtime.

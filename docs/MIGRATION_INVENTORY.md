@@ -7,7 +7,7 @@ Source audited: https://sheandsuccessawards.ca/ on 2026-12-03. Platform: Webflow
 | Old URL | New URL | New file | Title / description | Notes |
 |---|---|---|---|---|
 | `/` | `/` (unchanged) | `index.dc.html` | Kept | All sections migrated: hero, "The moment" stats, Powered by (3 Issuu issues), Origin, 3-step process, Impact, Pillars, Timeline, Categories preview, Steps, CTA, 8 FAQs. Timeline shown as past 2026 cycle. |
-| `/about` | `/about` | `about.dc.html` | Kept | Hero, team (3), mission/process/celebration, magazine, why now, principles, numbers, 4 benefits, CTA. |
+| `/about` | `/about` | `about.html` (static HTML, `css/about.css`) | Kept | Hero, team (3), mission/process/celebration, magazine, why now, principles, numbers, 4 benefits, CTA. |
 | `/categories` | `/categories` | `categories.dc.html` | Kept | All 10 categories with full descriptions + jump links (`#business-woman-of-the-year` etc.), CTA, FAQs. |
 | `/sponsors-partners` | `/sponsors-partners` | `sponsors-partners.dc.html` | Kept | Hero, 3 benefits, 5 packages with all features, "Download deck" (was a dead `#` link — now downloads the PDF), **new sponsorship inquiry form**. Packages labelled as 2026 reference pricing. |
 | `/judging-panel` | `/judging-panel` | `judging-panel.dc.html` | Old title was just "Judging Panel" with no description → improved | Hero, standards (3), all 24 judges with full bios, "Join our panel". |
