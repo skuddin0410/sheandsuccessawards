@@ -1,0 +1,31 @@
+version = 0.1
+
+[staging.deploy.parameters]
+stack_name = "ss-awards-staging"
+region = "ca-central-1"
+capabilities = "CAPABILITY_IAM"
+resolve_s3 = true
+confirm_changeset = true
+parameter_overrides = [
+  "EnvName=staging",
+  "FromAddress=REPLACE_ME_verified_sender@sheandsuccessawards.ca",
+  "NotifyContact=REPLACE_ME@sheandsuccess.ca",
+  "AlarmEmail=REPLACE_ME@sheandsuccess.ca"
+]
+
+[production.deploy.parameters]
+stack_name = "ss-awards-production"
+region = "ca-central-1"
+capabilities = "CAPABILITY_IAM"
+resolve_s3 = true
+confirm_changeset = true
+parameter_overrides = [
+  "EnvName=production",
+  "DomainNames=sheandsuccessawards.ca,www.sheandsuccessawards.ca",
+  "CanonicalHost=sheandsuccessawards.ca",
+  "AcmCertificateArn=REPLACE_ME_us-east-1_certificate_arn",
+  "FromAddress=REPLACE_ME_verified_sender@sheandsuccessawards.ca",
+  "NotifyContact=REPLACE_ME@sheandsuccess.ca",
+  "NotifySponsorship=REPLACE_ME@sheandsuccess.ca",
+  "AlarmEmail=REPLACE_ME@sheandsuccess.ca"
+]
