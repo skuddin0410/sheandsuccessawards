@@ -1,0 +1,55 @@
+# AWS Amplify Hosting — one repo, two Amplify apps (same setup as CanadianSME-Legacy).
+#   App 1 "ssa-web": monorepo app root apps/web  -> sheandsuccessawards.ca
+#   App 2 "ssa-cms": monorepo app root apps/cms  -> cms.sheandsuccessawards.ca
+# Amplify picks the entry whose appRoot matches the app's AMPLIFY_MONOREPO_APP_ROOT.
+# Commands run inside the appRoot folder; installs run from the repo root (pnpm workspace).
+#
+# Amplify only hands environment variables to the running Next.js server if they are written to
+# .env.production during the build — that is what the first build command does. Only the names listed
+# are copied, so build-only Amplify variables never reach the server.
+version: 1
+applications:
+  - appRoot: apps/web
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            - nvm install 24 && nvm use 24
+            - corepack enable
+            - corepack prepare pnpm@10.20.0 --activate
+            - pnpm install --frozen-lockfile
+        build:
+          commands:
+            - env | grep -E '^(CMS_URL|SITE_URL|SUPABASE_URL|SITE_NOINDEX|GA_ID|GOOGLE_SITE_VERIFICATION)=' >> .env.production || true
+            - pnpm run build
+      artifacts:
+        baseDirectory: .next
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - .next/cache/**/*
+          - ../../node_modules/.pnpm/**/*
+
+  - appRoot: apps/cms
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            - nvm install 24 && nvm use 24
+            - corepack enable
+            - corepack prepare pnpm@10.20.0 --activate
+            - pnpm install --frozen-lockfile
+        build:
+          commands:
+            - env | grep -E '^(DATABASE_URL|DATABASE_POOL_MAX|DATABASE_CA_CERT|PAYLOAD_SECRET|NEXT_PUBLIC_[A-Z_]+|SUPABASE_URL|S3_[A-Z_]+|CORS_ORIGINS|WEBSITE_URL)=' >> .env.production || true
+            # Applies database migrations, then builds. A failed migration stops the deploy.
+            - pnpm run ci
+      artifacts:
+        baseDirectory: .next
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - .next/cache/**/*
+          - ../../node_modules/.pnpm/**/*

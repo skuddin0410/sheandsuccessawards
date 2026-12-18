@@ -1,0 +1,20 @@
+# AWS Amplify Hosting: cache lifetimes for static files (Amplify ignores next.config.ts for /public files).
+applications:
+  - appRoot: apps/web
+    customHeaders:
+      - pattern: '/assets/**/*'
+        headers:
+          - key: 'Cache-Control'
+            value: 'public, max-age=2592000, stale-while-revalidate=86400'
+      - pattern: '/assets/fonts/**/*'
+        headers:
+          - key: 'Cache-Control'
+            value: 'public, max-age=31536000, immutable'
+          - key: 'Access-Control-Allow-Origin'
+            value: '*'
+  - appRoot: apps/cms
+    customHeaders:
+      - pattern: '/_next/static/**/*'
+        headers:
+          - key: 'Cache-Control'
+            value: 'public, max-age=31536000, immutable'
