@@ -293,3 +293,4 @@ summary{list-style:none}
 .rich a,.rich button{color:inherit;text-decoration:underline}
 .rich button{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 @media (max-width:767px){.rich h2{font-size:36px}.rich h3{font-size:24px}}
+.team-photo{object-position:50% 0%}
