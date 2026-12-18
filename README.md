@@ -15,6 +15,12 @@ Migrated and redesigned replacement for https://sheandsuccessawards.ca/ (previou
 | `scripts/build.mjs`, `scripts/deploy.sh` | Build to `dist/` and deploy to staging/production. |
 | `docs/` | Migration inventory, redirect map, content review list, credentials list, AWS deployment & launch guide. |
 
+## Look and feel
+
+The design matches the original sheandsuccessawards.ca (Webflow/Relume): Lora body text, Cormorant Garamond headings, black header and footer, gold (#C1911A) and cream (#F0E7CC) buttons, beige/grey section backgrounds. Shared styles live in `assets/css/site.css`; fonts are self-hosted in `assets/fonts/`. Corrected wording from the content review is kept.
+
+`scripts/fetch-assets.txt` lists images still to be copied from the old Webflow CDN; the Pages workflow downloads any that are missing and commits them.
+
 ## Everyday changes
 
 - **Open/close nominations:** set `nominationStatus` in `site-config.js` to `'upcoming'`, `'open'` or `'closed'`, and update `nominationFormUrl` for the new cycle. Every button, the header pill, the Categories notice and the Nominate page update automatically. Then deploy.
