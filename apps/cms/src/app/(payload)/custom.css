@@ -1,0 +1,14 @@
+/* She & Success Awards admin theme: the website's black and gold on Payload's light theme. Visual only. */
+:root,
+html[data-theme='light'] {
+  --smea-gold: #d4a23a;
+  --smea-gold-deep: #8f6418;
+  --smea-ink: #0a0a0a;
+  --theme-success-500: #8f6418;
+}
+.nav { background: #0a0a0a; }
+.nav a, .nav .nav-group__toggle, .nav .nav-group__label { color: #e4daca; }
+.nav a:hover, .nav a.active { color: #f0c66e; }
+.btn--style-primary { background: linear-gradient(135deg, #f3d78a 0%, #d4a23a 50%, #9c7220 100%); color: #0a0a0a; border: 0; }
+.btn--style-primary:hover { background: linear-gradient(135deg, #f8e4a6 0%, #e0b24c 50%, #b08328 100%); color: #0a0a0a; }
+a { color: var(--smea-gold-deep); }

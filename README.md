@@ -1,36 +1,83 @@
-# She & Success Business Awards — website
+# She & Success Business Awards — website + CMS monorepo
 
-Migrated and redesigned replacement for https://sheandsuccessawards.ca/ (previously hosted on Webflow), built to run on AWS.
+Everything behind **sheandsuccessawards.ca**, built the same way as the SME Awards, CanadianSME and European SME sites:
 
-## What's here
+| Folder | What it is | Will run at |
+| --- | --- | --- |
+| `apps/web` | Public website, Next.js 15. Looks exactly like the previous static site (same CSS, same addresses), filled with CMS data | `sheandsuccessawards.ca` |
+| `apps/cms` | CMS dashboard + API, Payload 3 on Next.js 15, login required | `cms.sheandsuccessawards.ca` |
+| `packages/shared` | The data contract (`site.ts`) and URL list (`paths.ts`) both apps use | — |
 
-| Path | Purpose |
-|---|---|
-| `index.dc.html` … `terms-of-service.dc.html`, `404.dc.html` | One file per page (route = file name). Open any file directly in a browser to preview. |
-| `SiteHeader.dc.html`, `SiteFooter.dc.html` | Shared navigation, footer, newsletter signup, cookie settings dialog. |
-| `site-config.js` | Public runtime settings: nomination status, forms API base, nomination form URL. **No secrets.** |
-| `support.js` | Page runtime (renders the `.dc.html` files). Its React dependency is vendored at build time. |
-| `assets/` | All migrated logo, photo and PDF files (71 files). |
-| `infra/` | AWS SAM template, Lambda forms handler, environment config. |
-| `scripts/build.mjs`, `scripts/deploy.sh` | Build to `dist/` and deploy to staging/production. |
-| `docs/` | Migration inventory, redirect map, content review list, credentials list, AWS deployment & launch guide. |
+Both apps use **one Supabase project**: Postgres for content, users and form messages; Supabase Storage (bucket `media`)
+for pictures and the sponsorship PDF. Only the CMS talks to the database; the website reads published content from the CMS API.
 
-## Look and feel
+```
+Editors ──log in──▶ cms.sheandsuccessawards.ca (Amplify) ──▶ Supabase Postgres + Storage
+                            ▲  /api/site/*  (content shaped for each page)   ▲ /api/site/forms/* (messages → Inbox)
+Visitors ──visit──▶ sheandsuccessawards.ca (Amplify) ── pages refresh from the CMS within about a minute
+```
 
-The design matches the original sheandsuccessawards.ca (Webflow/Relume): Lora body text, Cormorant Garamond headings, black header and footer, gold (#C1911A) and cream (#F0E7CC) buttons, beige/grey section backgrounds. Shared styles live in `assets/css/site.css`; fonts are self-hosted in `assets/fonts/`. Corrected wording from the content review is kept.
+## Run it locally
 
-`scripts/fetch-assets.txt` lists images still to be copied from the old Webflow CDN; the Pages workflow downloads any that are missing and commits them.
+Needs Node 22.12+ (24 recommended, `.nvmrc`) and pnpm 10 (`corepack enable`), plus any empty Postgres.
 
-## Everyday changes
+```bash
+pnpm install
+cp apps/cms/.env.example apps/cms/.env     # DATABASE_URL, PAYLOAD_SECRET (openssl rand -hex 32)
+cp apps/web/.env.example apps/web/.env     # CMS_URL=http://localhost:3000
+pnpm migrate                               # creates the tables (src/migrations)
+pnpm seed                                  # loads all current content and pictures (apps/cms/seed-files)
+pnpm dev                                   # CMS http://localhost:3000/admin · website http://localhost:3001
+```
 
-- **Open/close nominations:** set `nominationStatus` in `site-config.js` to `'upcoming'`, `'open'` or `'closed'`, and update `nominationFormUrl` for the new cycle. Every button, the header pill, the Categories notice and the Nominate page update automatically. Then deploy.
-- **Copy and images:** edit the page file. Images live in `assets/img/` and `assets/judges/`.
-- **Forms:** handled by `infra/lambda/forms/index.mjs` (contact, sponsorship, newsletter). Submissions are stored in DynamoDB and emailed via SES.
+- The first account created at `/admin` becomes the Admin.
+- `pnpm seed` only fills what is empty, so it is safe to run again. `pnpm seed --reset` replaces everything (local/staging only).
+- Every Amplify build of the CMS runs `migrate`, then `seed --if-empty` (fills a brand-new database once, never touches saved content).
 
-## Preview locally
+| Command (repo root) | Does |
+| --- | --- |
+| `pnpm dev` / `pnpm dev:cms` / `pnpm dev:web` | Run both apps / one app |
+| `pnpm build` | Build everything (Turborepo) |
+| `pnpm typecheck` / `pnpm test` | Type-check / unit tests |
+| `pnpm migrate` | Apply CMS database migrations |
+| `pnpm generate` | Regenerate CMS types and the admin import map (after changing fields) |
 
-Serve the folder with any static server (`npx serve .`) and open `/index.dc.html`. Forms deliberately show "form service is not connected" locally — they never fake success.
+After changing a collection or global: `pnpm --filter @ssa/cms migrate:create <name>`, then `pnpm migrate` and `pnpm generate`.
+The database is never changed automatically (`push: false`).
 
-## Deploy
+## Pages and where they are edited
 
-See `docs/AWS_DEPLOYMENT.md`. Short version: `scripts/deploy.sh staging`, review, then `scripts/deploy.sh production` and switch DNS only after owner approval.
+Same addresses as before, so links and Google's index keep working (old variants like `/faqs`, `/contact-us`, `/about.dc.html` redirect).
+
+| Address | Page | Edited in the CMS |
+| --- | --- | --- |
+| `/` | Homepage | Website pages › Homepage (+ Award categories ticked "Show on the homepage", FAQs ticked Homepage) |
+| `/about` | About | Website pages › About (+ Awards › Team) |
+| `/categories` | Categories | Website pages › Categories + Awards › Award categories (+ FAQs) |
+| `/sponsors-partners` | Sponsorship + inquiry form | Website pages › Sponsorship + Awards › Sponsorship packages |
+| `/judging-panel` | Judging panel | Website pages › Judging panel (choose the year) + Awards › Judges |
+| `/faq` | FAQ | Website pages › FAQ + FAQs |
+| `/contact` | Contact + form | Website pages › Contact |
+| `/nominate-now` | Nominate | Website pages › Nominate + Settings › Site settings › Nominations |
+| `/privacy`, `/terms-of-service` | Legal | Website pages › Legal pages |
+| every page | Header menu, footer, logo, socials | Settings › Menus, Settings › Site settings |
+| `/sponsorship-deck` | Always sends visitors to the current deck PDF | Settings › Site settings › Brand & contact › Sponsorship deck |
+
+**Nominations:** Settings › Site settings › Nominations › status = Open / Opening soon / Closed. Every Nominate button, the header
+button, the category cards and the Nominate page follow it. When Open, the Nominate page links to the nomination form URL set there.
+The key dates (timeline) are edited there too.
+
+**Inbox:** the Contact form, the sponsorship inquiry form and the footer newsletter box save into **Inbox › Messages** in the CMS
+(spam-protected with a hidden field and a per-address limit). Each message has a status (New / In progress / Done / Spam) and team notes.
+
+## Deploy (AWS Amplify, like the other sites)
+
+Two Amplify apps from this one repository (`amplify.yml`): `ssa-web` (app root `apps/web`) and `ssa-cms` (app root `apps/cms`).
+
+- CMS variables: `DATABASE_URL`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL`, `NEXT_PUBLIC_SITE_URL`, `WEBSITE_URL`, `CORS_ORIGINS`,
+  `SUPABASE_URL`, `S3_BUCKET=media`, `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`.
+- Website variables: `CMS_URL`, `SITE_URL`, `SUPABASE_URL`, `SITE_NOINDEX` (`true` until launch), optional `GA_ID`.
+- Supabase bucket `media`: public, allow `image/*` and `application/pdf`, 20 MB per file.
+- The first migration turns on row-level security (no policies) on every table, so Supabase's public API cannot read CMS data.
+
+The previous static build (Webflow migration, `*.dc.html` pages, AWS SAM forms) is in the git history on `main` before this change.
