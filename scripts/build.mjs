@@ -13,9 +13,11 @@ const dist = join(root, 'dist');
 const SITE = process.env.SITE_URL || 'https://sheandsuccessawards.ca';
 const ENV = process.env.ENV_NAME || 'production';
 const COMPONENTS = new Set(['SiteHeader', 'SiteFooter']);
+// STATIC_HOST=1 (Vercel/Netlify preview): write pages as dist/<name>.html so the host's clean-URL feature serves /about etc.
+const STATIC_HOST = !!process.env.STATIC_HOST;
 
 await rm(dist, { recursive: true, force: true });
-await mkdir(join(dist, 'pages'), { recursive: true });
+await mkdir(join(dist, STATIC_HOST ? '' : 'pages'), { recursive: true });
 
 const rewrite = (src) => src
   .replace(/(["'(])index\.dc\.html/g, '$1/')
@@ -32,7 +34,8 @@ for (const f of await readdir(root)) {
   if (COMPONENTS.has(name)) { await writeFile(join(dist, f), html); continue; }
   // Extension-less object keys; deploy.sh uploads them with Content-Type text/html.
   const key = name === 'index' ? 'index.html' : name;
-  await writeFile(join(dist, 'pages', key), html);
+  if (STATIC_HOST) await writeFile(join(dist, `${name}.html`), html);
+  else await writeFile(join(dist, 'pages', key), html);
   if (name !== '404') pages.push(name === 'index' ? '/' : `/${name}`);
 }
 
