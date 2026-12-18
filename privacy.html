@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/sheandsuccessawards/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Privacy Policy | She &amp; Success Business Awards</title>
+<meta name="description" content="Learn how She &amp; Success Business Awards collects, uses, and protects personal information. Our privacy policy outlines data handling, security, and user rights clearly and transparently.">
+<meta property="og:title" content="Privacy Policy | She &amp; Success Business Awards">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://sheandsuccessawards.ca/privacy">
+<link rel="icon" type="image/png" href="/sheandsuccessawards/assets/brand/logo.png">
+<link rel="preload" href="/sheandsuccessawards/assets/fonts/lora-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="/sheandsuccessawards/assets/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="stylesheet" href="/sheandsuccessawards/assets/css/site.css">
+<script src="/sheandsuccessawards/site-config.js"></script>
+</helmet>
+<dc-import name="SiteHeader" current="" hint-size="100%,85px"></dc-import>
+<main id="main" tabindex="-1" style="outline:none">
+
+<header class="hero-gold" aria-labelledby="hero-title">
+  <div class="pg"><div class="container"><div class="sec">
+    <div class="grid-2" style="align-items:start"><h1 id="hero-title">Privacy policy</h1><p class="text-md">We protect the privacy of every woman and organization in our community. Your trust matters to us, and we're committed to safeguarding your personal information with transparency and care.</p></div>
+  </div></div></div>
+</header>
+
+<section class="bg-beige">
+  <div class="pg"><div class="container"><div class="sec"><article class="rich" aria-label="Privacy policy">
+  <h2 id="pp-title">Privacy policy</h2>
+  <p>She &amp; Success Business Awards is committed to protecting your privacy. This policy explains how we collect, use, and safeguard your personal information.</p>
+  <h3>Information we collect and how we use it</h3>
+  <p>We collect information through nomination forms, email subscriptions, ticket waitlist signups, and sponsorship inquiries. This includes names, email addresses, phone numbers, company information, and any details you voluntarily provide. We use this information to administer the awards program, send updates and communications, process nominations and sponsorships, and improve our website and services. We may also use aggregated, non-identifying data for analytics and program evaluation.</p>
+  <h3>Service providers</h3>
+  <p>We work with trusted third-party service providers including email platforms, ticketing systems, and website analytics tools. These partners are contractually bound to protect your data and use it only for the purposes we specify. We do not sell, rent, or share your personal information with unrelated third parties without your explicit consent.</p>
+  <h3>Cookies and security</h3>
+  <p>Our website uses cookies to enhance your browsing experience and track site usage. You can control cookie settings through your browser preferences. We also implement industry-standard security measures including encryption, secure servers, and access controls to protect your information from unauthorized access or disclosure.</p>
+  <p><button type="button" onClick="{{ openCookies }}">Open cookie settings for this site</button></p>
+  <h3>Retention and your rights</h3>
+  <p>We retain your information for as long as necessary to fulfill the purposes outlined in this policy, typically for the duration of the awards program and one year thereafter. You have the right to access, correct, or request deletion of your personal data at any time. To exercise these rights or report privacy concerns, contact us through our <a href="/sheandsuccessawards/contact">contact page</a>. This policy was last updated in 2026 and may be revised as our practices evolve.</p>
+</article></div></div></div>
+</section>
+<section class="bg-grey" aria-labelledby="faq-title">
+  <div class="pg"><div class="container"><div class="sec">
+    <div class="head"><h2 id="faq-title" class="mb-24">Questions</h2><p class="text-md">Find answers to common privacy concerns below.</p></div>
+    <div class="faq-grid">
+      <div class="faq-col"><sc-for list="{{ faqsA }}" as="f" hint-placeholder-count="5"><details class="faq"><summary>{{ f.q }}<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M17 15h8v2h-8v8h-2v-8H7v-2h8V7h2z"/></svg></summary><div class="faq-a"><p>{{ f.a }}</p></div></details></sc-for></div>
+      <div class="faq-col"><sc-for list="{{ faqsB }}" as="f" hint-placeholder-count="5"><details class="faq"><summary>{{ f.q }}<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M17 15h8v2h-8v8h-2v-8H7v-2h8V7h2z"/></svg></summary><div class="faq-a"><p>{{ f.a }}</p></div></details></sc-for></div>
+    </div>
+    <div class="center mt-80" style="max-width:560px;margin-left:auto;margin-right:auto">
+      <h3 class="mb-16">More to ask?</h3><p class="text-md">Visit our full FAQ or reach out directly.</p>
+      <div class="btns center"><a class="btn btn-2" href="/sheandsuccessawards/contact">Contact</a></div>
+    </div>
+  </div></div></div>
+</section>
+
+<section class="bg-white" aria-labelledby="cta-title">
+  <div class="pg"><div class="container"><div class="sec">
+    <div class="container-sm center">
+      <h2 id="cta-title" class="h1">Your privacy</h2><h2 class="h1 mb-24">matters to us</h2>
+      <p class="text-md">Questions about how we handle your information? Our team is here to help.</p>
+      <div class="btns center"><a class="btn" href="/sheandsuccessawards/contact">Contact</a><a class="btn btn-2" href="/sheandsuccessawards/faq">Back to FAQ</a></div>
+    </div>
+  </div></div></div>
+</section>
+
+</main>
+<dc-import name="SiteFooter" hint-size="100%,520px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const R = {
+      openCookies: () => { if (window.SSOpenCookieSettings) window.SSOpenCookieSettings(); },
+      faqs: [
+        { q: 'How is my data protected?', a: 'We use industry-standard encryption and secure servers to protect all personal information. Your nomination details, contact information, and any data shared through our forms are safeguarded with care and never shared without your consent.' },
+        { q: 'Can I unsubscribe from emails?', a: "Yes. Every email we send includes an unsubscribe link at the bottom. You can manage your preferences anytime, and we'll respect your choice immediately." },
+        { q: 'What happens to nomination information?', a: 'Nomination data is used solely for program administration and judging. We keep your information confidential throughout the process and do not sell or share it with third parties.' },
+        { q: 'Do you use cookies?', a: 'We use cookies to improve your browsing experience and understand how visitors use our site. You can control cookie settings through your browser at any time.' },
+        { q: 'How long do you keep my data?', a: 'We retain nomination and contact information for the duration of the awards program and one year after. You can request deletion of your data at any time by contacting us.' },
+        { q: 'Is my information shared with sponsors?', a: 'No. Sponsor information is kept separate from nominee and nominator data. We never share personal details without explicit permission.' },
+        { q: 'What third-party services do you use?', a: 'We use email platforms, ticketing systems, and analytics tools to run the program smoothly. All partners are bound by strict confidentiality agreements.' },
+        { q: 'Can I access my personal information?', a: "Absolutely. You have the right to request, review, and correct any personal data we hold about you. Contact us and we'll provide it within ten business days." },
+        { q: 'How do I report a privacy concern?', a: 'If you have concerns about how we handle your data, reach out to us directly through our contact page. We take all privacy matters seriously and respond promptly.' },
+        { q: 'Do you collect sensitive information?', a: "We collect only what's necessary for nominations and program communication. We never ask for financial information, health data, or other sensitive details unless required by law." }
+      ]
+    };
+    R.faqsA = R.faqs.slice(0, 5); R.faqsB = R.faqs.slice(5);
+    return R;
+  }
+}
+</script>
+</body>
+</html>

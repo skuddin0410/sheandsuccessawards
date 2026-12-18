@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/sheandsuccessawards/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Nominate Now | She &amp; Success Business Awards</title>
+<meta name="description" content="Nominate a woman leader for the She &amp; Success Business Awards. Nominations are free and merit based. See the current nomination status and how the process works.">
+<meta property="og:title" content="Nominate Now | She &amp; Success Business Awards">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sheandsuccessawards.ca/nominate-now">
+<link rel="icon" type="image/png" href="/sheandsuccessawards/assets/brand/logo.png">
+<link rel="preload" href="/sheandsuccessawards/assets/fonts/lora-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="/sheandsuccessawards/assets/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="stylesheet" href="/sheandsuccessawards/assets/css/site.css">
+<script src="/sheandsuccessawards/site-config.js"></script>
+</helmet>
+<dc-import name="SiteHeader" current="" hint-size="100%,85px"></dc-import>
+<main id="main" tabindex="-1" style="outline:none">
+
+<header class="bg-beige split hero" aria-labelledby="hero-title">
+  <div class="split-text">
+    <h1 id="hero-title" class="mb-24">Nominate a woman who inspires success</h1>
+    <p class="text-md">Recognize the entrepreneurs, founders, and leaders transforming Canada through innovation and impact. Every nomination celebrates the women building the future.</p>
+    <div class="card mt-32" style="padding:20px 24px;background:#fff">
+      <div class="tagline-sm" style="margin-bottom:4px">Nomination status</div>
+      <p style="font:400 24px/1.4 var(--serif)">{{ statusTitle }}</p>
+      <p class="text-sm" style="margin-top:4px">{{ statusText }}</p>
+    </div>
+    <div class="btns">
+      <sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}"><a class="btn" href="{{ formUrl }}" target="_blank" rel="noopener">Open the nomination form<span class="sr-only"> (opens in a new tab)</span></a></sc-if>
+      <sc-if value="{{ notOpen }}" hint-placeholder-val="{{ true }}"><a class="btn" href="#nl-email">{{ statusBtn }}</a></sc-if>
+      <a class="btn btn-2" href="/sheandsuccessawards/about">Learn</a>
+    </div>
+  </div>
+  <img src="/sheandsuccessawards/assets/img/home-step1.jpeg" alt="" width="712" height="900" class="hero-img">
+</header>
+
+<section class="bg-white" aria-labelledby="who-title">
+  <div class="pg"><div class="container"><div class="sec">
+    <div class="grid-2">
+      <div>
+        <svg viewBox="0 0 48 48" fill="currentColor" style="width:48px;height:48px;margin-bottom:24px" aria-hidden="true"><path d="M24 4l5.6 12.9L44 18.2 33 27.6l3.4 14.4L24 34.3 11.6 42 15 27.6 4 18.2l14.4-1.3z"/></svg>
+        <h2 id="who-title" class="mb-24">Who can be nominated</h2>
+        <p class="text-md">Women entrepreneurs, founders, co-founders, and business leaders at any stage. Startups, small businesses, and growing enterprises all qualify. Nominations come from anyone, including the nominee herself.</p>
+        <div class="btns"><a class="btn btn-2" href="/sheandsuccessawards/categories">See categories</a></div>
+      </div>
+      <img src="/sheandsuccessawards/assets/img/nominate-who.jpeg" alt="" width="600" height="600" class="r-1-1" loading="lazy">
+    </div>
+  </div></div></div>
+</section>
+
+<section class="bg-beige" aria-labelledby="how-title">
+  <div class="pg"><div class="container"><div class="sec">
+    <div class="grid-2">
+      <div>
+        <h2 id="how-title" class="sr-only">How nominations work</h2>
+        <div class="icon-list">
+          <div class="icon-row"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 4l5.6 12.9L44 18.2 33 27.6l3.4 14.4L24 34.3 11.6 42 15 27.6 4 18.2l14.4-1.3z"/></svg><div><h3>Submit your nomination</h3><p>Fill out the online form with nominee details and your story of why she deserves recognition.</p></div></div>
+          <div class="icon-row"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 4l5.6 12.9L44 18.2 33 27.6l3.4 14.4L24 34.3 11.6 42 15 27.6 4 18.2l14.4-1.3z"/></svg><div><h3>Our jury reviews</h3><p>A panel of respected leaders evaluates each nomination against clear criteria and impact measures.</p><div class="mt-24"><a class="btn-link" href="/sheandsuccessawards/judging-panel">Meet the judging panel</a></div></div></div>
+        </div>
+      </div>
+      <img src="/sheandsuccessawards/assets/img/nominate-steps.jpeg" alt="" width="600" height="600" class="r-1-1" loading="lazy">
+    </div>
+  </div></div></div>
+</section>
+
+<section class="bg-white" aria-labelledby="timeline-title">
+  <div class="pg"><div class="container"><div class="sec">
+    <div class="container-sm mb-80">
+      <div class="tagline">Timeline</div>
+      <h2 id="timeline-title" class="mb-24">Key dates for the inaugural year</h2>
+      <p class="text-md">Nominations open and the call goes out across Canada. Tell us about the women leaders reshaping your industry and community.</p>
+      <div class="btns"><a class="btn btn-2" href="/sheandsuccessawards/categories">View all</a></div>
+    </div>
+    <div class="tl">
+      <div class="tl-rail" aria-hidden="true"><div class="tl-fill"></div></div>
+      <ol class="tl-items" style="list-style:none;margin:0;padding:0">
+        <li class="tl-item"><h3>February</h3><h4>Nominations Open</h4><p>The deadline passes on Sept 30th at midnight EST. All submissions are locked and verification begins.</p></li>
+        <li class="tl-item"><h3>September</h3><h4>Nominations Closed</h4><p>The nomination deadline has passed. All submissions are now locked, and the verification process has begun.</p></li>
+        <li class="tl-item"><h3>October</h3><h4>Judging underway</h4><p>Expert judges from across Canada evaluate every nomination with rigor and care. The selection process moves forward in August.</p></li>
+        <li class="tl-item"><h3>October</h3><h4>Finalists announced</h4><p>Finalists are revealed and the nation learns who will be honored. Media coverage amplifies their stories and impact.</p></li>
+        <li class="tl-item"><h3>November</h3><h4>Virtual Celebrations</h4><p>The inaugural She &amp; Success Awards virtual gala was scheduled for November 27th, 2026, bringing together founders, investors, media, and allies to celebrate and recognize outstanding women, honor excellence, and spotlight achievements in leadership, entrepreneurship, and success.</p></li>
+      </ol>
+    </div>
+  </div></div></div>
+</section>
+
+<section class="bg-grey" aria-labelledby="faq-title">
+  <div class="pg"><div class="container"><div class="sec">
+    <div class="head">
+      <h2 id="faq-title" class="mb-24">Questions</h2>
+      <p class="text-md">Find answers about the nomination process and eligibility requirements.</p>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-col"><sc-for list="{{ faqsA }}" as="f" hint-placeholder-count="5"><details class="faq"><summary>{{ f.q }}<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M17 15h8v2h-8v8h-2v-8H7v-2h8V7h2z"/></svg></summary><div class="faq-a"><p>{{ f.a }}</p></div></details></sc-for></div>
+      <div class="faq-col"><sc-for list="{{ faqsB }}" as="f" hint-placeholder-count="5"><details class="faq"><summary>{{ f.q }}<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M17 15h8v2h-8v8h-2v-8H7v-2h8V7h2z"/></svg></summary><div class="faq-a"><p>{{ f.a }}</p></div></details></sc-for></div>
+    </div>
+    <div class="center mt-80" style="max-width:560px;margin-left:auto;margin-right:auto">
+      <h3 class="mb-16">Need more help?</h3>
+      <p class="text-md">Reach out to our team for support.</p>
+      <div class="btns center"><a class="btn btn-2" href="/sheandsuccessawards/contact">Contact</a></div>
+    </div>
+  </div></div></div>
+</section>
+
+<section class="bg-white" aria-labelledby="cta-title">
+  <div class="pg"><div class="container"><div class="sec">
+    <div class="container-sm center">
+      <h2 id="cta-title" class="h1 mb-24">Help us celebrate Canada's women leaders</h2>
+      <p class="text-md">Every nomination amplifies the voices and achievements of women building the future. Make it count.</p>
+      <div class="btns center">
+        <sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}"><a class="btn" href="{{ formUrl }}" target="_blank" rel="noopener">Nominate Now</a></sc-if>
+        <sc-if value="{{ notOpen }}" hint-placeholder-val="{{ true }}"><a class="btn" href="#nl-email">Sign up for updates</a></sc-if>
+        <a class="btn btn-2" href="/sheandsuccessawards/about">Learn more</a>
+      </div>
+    </div>
+  </div></div></div>
+</section>
+
+</main>
+<dc-import name="SiteFooter" hint-size="100%,520px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const c = window.SS_CONFIG || {};
+    const s = c.nominationStatus || 'closed';
+    const map = {
+      open: ['Nominations are open', 'Nominations are free and merit based. The form opens in a new tab on our nomination partner site.', '#7FD18B'],
+      upcoming: ['Nominations open soon', 'The next nomination window has not opened yet. Sign up for updates to hear when it does.', '#F0A93A'],
+      closed: ['Nominations are closed', 'The 2026 nomination deadline (September 30, 2026) has passed. All submissions are locked. Dates for the next cycle have not yet been published.', '#F0A93A']
+    };
+    const m = map[s] || map.closed;
+    const R = {
+      statusBtn: s === 'upcoming' ? 'Nominations Opening Soon' : 'Nominations Closed',
+      isOpen: s === 'open', notOpen: s !== 'open', formUrl: c.nominationFormUrl,
+      statusTitle: m[0], statusText: m[1], statusBorder: m[2],
+      faqs: [
+        { q: 'Who can nominate?', a: 'Anyone can nominate. Colleagues, friends, family, business partners, or community members can put forward a woman entrepreneur they believe deserves recognition. Self-nominations are welcome too.' },
+        { q: 'Is self-nomination allowed?', a: 'Yes. We encourage women entrepreneurs to nominate themselves. Your story matters, and you know your impact best.' },
+        { q: 'Is there a nomination fee?', a: 'No. Nominations are completely free. We believe recognition should be accessible to all.' },
+        { q: 'How are winners selected?', a: 'Our judging panel reviews all nominations against clear criteria including innovation, leadership, community impact, and business growth. Finalists are announced before the awards gala.' },
+        { q: 'What are the award categories?', a: 'We recognize excellence across ten categories. See the Categories page for the full list and descriptions.' },
+        { q: 'When is the nomination deadline?', a: 'The nomination deadline has passed. All submissions are now locked, and the verification process has begun.' },
+        { q: 'Can I nominate someone outside Canada?', a: 'Our primary focus is celebrating Canadian women entrepreneurs. Global nominations may be considered if the nominee has significant Canadian business operations.' },
+        { q: 'What information do I need to nominate?', a: "You'll provide the nominee's name, business details, location, and a description of their achievements and impact. You'll also confirm your own contact information." },
+        { q: 'How will I know if my nomination was received?', a: "You'll receive a confirmation email after submitting your nomination. Keep this for your records." },
+        { q: 'Can I nominate multiple people?', a: "Yes. Submit a separate nomination for each person you'd like to recognize." }
+      ]
+    };
+    R.faqsA = R.faqs.slice(0, 5); R.faqsB = R.faqs.slice(5);
+    return R;
+  }
+}
+</script>
+</body>
+</html>
