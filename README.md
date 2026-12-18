@@ -70,6 +70,15 @@ The key dates (timeline) are edited there too.
 **Inbox:** the Contact form, the sponsorship inquiry form and the footer newsletter box save into **Inbox › Messages** in the CMS
 (spam-protected with a hidden field and a per-address limit). Each message has a status (New / In progress / Done / Spam) and team notes.
 
+## Supabase project (created 19 Dec 2026)
+
+- Project **She & Success Awards**, ref `hnspmjkodhlefntvsvrw`, region ca-central-1 (Canada), URL https://hnspmjkodhlefntvsvrw.supabase.co
+- Database: all 52 CMS tables, foreign keys and indexes created (checked identical to what the CMS expects); migration
+  `20261218_192925_initial` is recorded as applied, so `pnpm migrate` will not run it again. Row-level security on every table, no policies.
+- Storage: public bucket `media` (JPEG/PNG/WebP/GIF/AVIF and PDF, 20 MB per file).
+- Still to do in the Supabase dashboard: copy the **Session pooler** connection string (Connect, with the database password) and
+  create an **S3 access key** (Storage › S3 Configuration). Then `pnpm seed` once loads content and pictures, and the first admin is created at /admin.
+
 ## Deploy (AWS Amplify, like the other sites)
 
 Two Amplify apps from this one repository (`amplify.yml`): `ssa-web` (app root `apps/web`) and `ssa-cms` (app root `apps/cms`).
