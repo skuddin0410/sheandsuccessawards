@@ -9,7 +9,8 @@ Migrated and redesigned replacement for https://sheandsuccessawards.ca/ (previou
 | `index.dc.html` … `terms-of-service.dc.html`, `404.dc.html` | One file per page (route = file name). Open any file directly in a browser to preview. |
 | `SiteHeader.dc.html`, `SiteFooter.dc.html` | Shared navigation, footer, newsletter signup, cookie settings dialog. |
 | `site-config.js` | Public runtime settings: nomination status, forms API base, nomination form URL. **No secrets.** |
-| `support.js` | Page runtime (renders the `.dc.html` files). Its React dependency is vendored at build time. |
+| `support.js` | Page runtime (renders the `.dc.html` files). |
+| `vendor/` | React, ReactDOM and Babel builds that `support.js` loads, so no page needs a third-party script host. |
 | `assets/` | All migrated logo, photo and PDF files (71 files). |
 | `infra/` | AWS SAM template, Lambda forms handler, environment config. |
 | `scripts/build.mjs`, `scripts/deploy.sh` | Build to `dist/` and deploy to staging/production. |
