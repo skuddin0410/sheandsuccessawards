@@ -82,6 +82,7 @@ The key dates (timeline) are edited there too.
 ## Deploy (AWS Amplify, like the other sites)
 
 Two Amplify apps from this one repository (`amplify.yml`): `ssa-web` (app root `apps/web`) and `ssa-cms` (app root `apps/cms`).
+Every credential and environment variable, with where to get it: `docs/DEPLOY_CREDENTIALS.md`.
 
 - CMS variables: `DATABASE_URL`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL`, `NEXT_PUBLIC_SITE_URL`, `WEBSITE_URL`, `CORS_ORIGINS`,
   `SUPABASE_URL`, `S3_BUCKET=media`, `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`.
