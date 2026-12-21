@@ -1,0 +1,39 @@
+{
+  "name": "sheandsuccessawards",
+  "private": true,
+  "description": "She & Success Business Awards: public website (Next.js) and CMS dashboard (Payload) in one repo, backed by Supabase",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@10.20.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:cms": "pnpm --filter @ssa/cms dev",
+    "dev:web": "pnpm --filter @ssa/web dev",
+    "build": "turbo run build",
+    "build:cms": "pnpm --filter @ssa/cms build",
+    "build:web": "pnpm --filter @ssa/web build",
+    "typecheck": "turbo run typecheck",
+    "migrate": "pnpm --filter @ssa/cms migrate",
+    "seed": "pnpm --filter @ssa/cms seed",
+    "generate": "pnpm --filter @ssa/cms generate:types && pnpm --filter @ssa/cms generate:importmap",
+    "test": "turbo run test"
+  },
+  "devDependencies": {
+    "turbo": "2.5.8",
+    "typescript": "5.7.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp",
+      "esbuild",
+      "unrs-resolver"
+    ],
+    "overrides": {
+      "dompurify": "3.4.17",
+      "sharp": "0.35.5",
+      "postcss": "8.5.31"
+    }
+  }
+}
